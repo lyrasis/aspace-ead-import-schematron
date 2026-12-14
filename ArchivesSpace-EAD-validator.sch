@@ -103,6 +103,13 @@ for the time being, i removed namespace checks so that the same rules will work 
             <let name="title" value="(.)"/>
             <assert test="string-length($title) lt 16384"> The unittitle element needs to 16384 characters or shorter for resource records. This is an ASpace DB constraint.</assert>
         </rule>
+    </pattern>  
+
+    <pattern id="checking_for_long_archdesc_unitids">
+        <rule context="*:archdesc/*:did">
+            <let name="id" value="(.)"/>
+            <assert test="string-length($id) lt 50"> The unitid element needs to 50 characters or shorter for resource records. This is an ASpace DB constraint.</assert>
+        </rule>
     </pattern>   
 
     <!-- doesn't seem to be needed in the newest version
