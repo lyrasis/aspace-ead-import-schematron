@@ -91,6 +91,13 @@ for the time being, i removed namespace checks so that the same rules will work 
         </rule>
     </pattern>
 
+    <pattern id="checking_for_long_ao_titles">
+        <rule context="*[matches(local-name(), '^c0|^c1|^c2|^c3|c4')]/*:did/*:unittitle">
+            <let name="title" value="(.)"/>
+            <assert test="string-length($title) lt 8192"> The unittitle element needs to be shorter than 8192 characters for archival components. This is an ASpace DB constraint </assert>
+        </rule>
+    </pattern>   
+
     <!-- doesn't seem to be needed in the newest version
     <pattern>
         <rule context="text()">
