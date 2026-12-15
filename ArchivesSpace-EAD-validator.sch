@@ -87,35 +87,35 @@ for the time being, i removed namespace checks so that the same rules will work 
     <pattern id="checking_for_long_dimensions">
         <rule context="*:c/*:did/*:physdesc/*:dimensions | *[matches(local-name(), '^c0|^c1|^c2|^c3|c4')]/*:did/*:physdesc/*:dimensions">
             <let name="dim" value="(.)"/>
-            <assert test="string-length($dim) lt 255"> The dimensions element needs to be shorter than 255 characters. This is an ASpace DB constraint </assert>
+            <assert test="string-length($dim) le 255"> The dimensions element needs to be shorter than 255 characters. This is an ASpace DB constraint </assert>
         </rule>
     </pattern>
 
     <pattern id="checking_for_long_archival_component_titles">
         <rule context="*:c/*:did/*:unittitle | *[matches(local-name(), '^c0|^c1|^c2|^c3|c4')]/*:did/*:unittitle">
             <let name="title" value="(.)"/>
-            <assert test="string-length($title) lt 8192"> The unittitle element needs to be 8192 characters or shorter for archival components. This is an ASpace DB constraint.</assert>
+            <assert test="string-length($title) le 8192"> The unittitle element needs to be 8192 characters or shorter for archival components. This is an ASpace DB constraint.</assert>
         </rule>
     </pattern>
 
     <pattern id="checking_for_long_archdesc_titles">
-        <rule context="*:archdesc/*:did">
+        <rule context="*:archdesc/*:did/*:unittitle">
             <let name="title" value="(.)"/>
-            <assert test="string-length($title) lt 16384"> The unittitle element needs to 16384 characters or shorter for resource records. This is an ASpace DB constraint.</assert>
+            <assert test="string-length($title) le 16384"> The unittitle element needs to 16384 characters or shorter for resource records. This is an ASpace DB constraint.</assert>
         </rule>
     </pattern>
 
     <pattern id="checking_for_long_archdesc_unitids">
-        <rule context="*:archdesc/*:did">
+        <rule context="*:archdesc/*:did/*:unitid">
             <let name="id" value="(.)"/>
-            <assert test="string-length($id) lt 50"> The unitid element needs to 50 characters or shorter for resource records. This is an ASpace DB constraint.</assert>
+            <assert test="string-length($id) le 50"> The unitid element needs to 50 characters or shorter for resource records. This is an ASpace DB constraint.</assert>
         </rule>
     </pattern>
 
     <pattern id="checking_for_long_dates">
         <rule context="*:unitdate">
             <let name="expression" value="(.)"/>
-            <assert test="string-length($expression) lt 255"> The unitdate element needs to 255 characters or shorter. This is an ASpace DB constraint.</assert>
+            <assert test="string-length($expression) le 255"> The unitdate element needs to 255 characters or shorter. This is an ASpace DB constraint.</assert>
         </rule>
     </pattern>
 
